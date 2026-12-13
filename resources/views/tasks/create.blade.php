@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SJM - Add Task</title>
+    <title>SJM - {{ __('Add New Task') }}</title>
 
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('css/tasks.css') }}">
@@ -18,19 +18,19 @@
             <div class="logo">SJM</div>
 
             <div class="subtitle">
-                Student Part-Time Job<br>
-                Management System
+                {{ __('Student Part-Time Job') }}<br>
+                {{ __('Management System') }}
             </div>
 
             <nav class="nav">
-                <a href="{{ route('dashboard') }}">Dashboard</a>
-                <a href="{{ route('work-records.index') }}">Work Records</a>
-                <a href="{{ route('monthly-reports.index') }}">Monthly Reports</a>
-                <a href="{{ route('tasks.index') }}" class="active">Task Management</a>
+                <a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a>
+                <a href="{{ route('work-records.index') }}">{{ __('Work Records') }}</a>
+                <a href="{{ route('monthly-reports.index') }}">{{ __('Monthly Reports') }}</a>
+                <a href="{{ route('tasks.index') }}" class="active">{{ __('Task Management') }}</a>
 
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="logout-btn">Logout</button>
+                    <button type="submit" class="logout-btn">{{ __('Logout') }}</button>
                 </form>
             </nav>
         </aside>
@@ -39,50 +39,107 @@
 
             <header class="topbar">
                 <div>
-                    <h1>Add New Task</h1>
-                    <p class="muted">Create and manage your tasks.</p>
+                    <h1>{{ __('Add New Task') }}</h1>
+                    <p class="muted">{{ __('Create and organize your tasks.') }}</p>
+                </div>
+
+                <div class="language-switch">
+                    <a href="{{ route('language.switch', 'en') }}">English</a>
+                    |
+                    <a href="{{ route('language.switch', 'ja') }}">日本語</a>
                 </div>
             </header>
 
-            <section class="panel">
+            <section class="panel task-form-panel">
 
-                <form action="{{ route('tasks.store') }}" method="POST">
+                <div class="task-form-heading">
+                    <h2>{{ __('Task Information') }}</h2>
+                    <p>{{ __('Enter the details of your new task below.') }}</p>
+                </div>
+
+                <form action="{{ route('tasks.store') }}" method="POST" class="task-form">
                     @csrf
 
-                    <label>Task Title</label>
-                    <input type="text" name="title" value="{{ old('title') }}" required>
+                    <div class="task-form-group">
+                        <label for="title">
+                            {{ __('Task Title') }} <span>*</span>
+                        </label>
 
-                    @error('title')
-                        <p class="error-message">{{ $message }}</p>
-                    @enderror
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            value="{{ old('title') }}"
+                            placeholder="{{ __('e.g. Complete PHP assignment') }}"
+                            required
+                        >
 
-                    <label>Description</label>
-                    <textarea name="description">{{ old('description') }}</textarea>
+                        @error('title')
+                            <p class="error-message">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-                    @error('description')
-                        <p class="error-message">{{ $message }}</p>
-                    @enderror
+                    <div class="task-form-group">
+                        <label for="description">{{ __('Description') }}</label>
 
-                    <label>Deadline</label>
-                    <input type="date" name="deadline" value="{{ old('deadline') }}">
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="5"
+                            placeholder="{{ __('Write a short description about your task...') }}"
+                        >{{ old('description') }}</textarea>
 
-                    @error('deadline')
-                        <p class="error-message">{{ $message }}</p>
-                    @enderror
+                        @error('description')
+                            <p class="error-message">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-                    <label>Status</label>
-                    <select name="status" required>
-                        <option value="Pending" {{ old('status', 'Pending') === 'Pending' ? 'selected' : '' }}>Pending</option>
-                        <option value="Completed" {{ old('status') === 'Completed' ? 'selected' : '' }}>Completed</option>
-                    </select>
+                    <div class="task-form-row">
 
-                    @error('status')
-                        <p class="error-message">{{ $message }}</p>
-                    @enderror
+                        <div class="task-form-group">
+                            <label for="deadline">{{ __('Deadline') }}</label>
 
-                    <button type="submit" class="button">Save Task</button>
+                            <input
+                                type="date"
+                                id="deadline"
+                                name="deadline"
+                                value="{{ old('deadline') }}"
+                            >
 
-                    <a href="{{ route('tasks.index') }}" class="button">Cancel</a>
+                            @error('deadline')
+                                <p class="error-message">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="task-form-group">
+                            <label for="status">{{ __('Status') }}</label>
+
+                            <select id="status" name="status" required>
+                                <option value="Pending" {{ old('status', 'Pending') === 'Pending' ? 'selected' : '' }}>
+                                    {{ __('Pending') }}
+                                </option>
+
+                                <option value="Completed" {{ old('status') === 'Completed' ? 'selected' : '' }}>
+                                    {{ __('Completed') }}
+                                </option>
+                            </select>
+
+                            @error('status')
+                                <p class="error-message">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                    </div>
+
+                    <div class="task-form-actions">
+                        <a href="{{ route('tasks.index') }}" class="task-cancel-btn">
+                            {{ __('Cancel') }}
+                        </a>
+
+                        <button type="submit" class="task-save-btn">
+                            {{ __('Save Task') }}
+                        </button>
+                    </div>
 
                 </form>
 

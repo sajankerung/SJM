@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work Records - SJM</title>
+    <title>{{ __('Work Records') }} - SJM</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
@@ -18,16 +19,18 @@
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h2>SJM</h2>
-                <p>Student Part-Time Job Management System</p>
+                <p>{{ __('Student Part-Time Job') }} {{ __('Management System') }}</p>
             </div>
 
             <nav class="nav">
-                <a href="{{ route('dashboard') }}">Dashboard</a>
-                <a href="{{ route('work-records.index') }}" class="active">Work Records</a>
-                <a href="{{ route('monthly-reports.index') }}">Monthly Reports</a>
+                <a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a>
+                <a href="{{ route('work-records.index') }}" class="active">{{ __('Work Records') }}</a>
+                <a href="{{ route('monthly-reports.index') }}">{{ __('Monthly Reports') }}</a>
+                <a href="{{ route('tasks.index') }}">{{ __('Task Management') }}</a>
+
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="logout-btn">Logout</button>
+                    <button type="submit" class="logout-btn">{{ __('Logout') }}</button>
                 </form>
             </nav>
         </aside>
@@ -35,8 +38,16 @@
         <main class="main">
             <header class="page-header">
                 <div>
-                    <h1>Work Records</h1>
-                    <p>View and manage your part-time work hours and earnings.</p>
+                    <h1>{{ __('Work Records') }}</h1>
+                    <p>{{ __('View and manage your part-time work hours and earnings.') }}</p>
+                </div>
+
+                <div class="language-switcher">
+                    <a href="{{ route('language.switch', 'ja') }}"
+                        class="{{ app()->getLocale() === 'ja' ? 'active' : '' }}">日本語</a>
+                    <span>|</span>
+                    <a href="{{ route('language.switch', 'en') }}"
+                        class="{{ app()->getLocale() === 'en' ? 'active' : '' }}">English</a>
                 </div>
             </header>
 
@@ -48,34 +59,42 @@
 
             @if ($errors->any())
                 <div class="error-message">
-                    Please check your input and try again.
+                    {{ __('Please check your input and try again.') }}
                 </div>
             @endif
 
             <section class="records-section">
-                <h2>Work Records by Month</h2>
+                <h2>{{ __('Work Records by Month') }}</h2>
+
                 <form action="{{ route('work-records.index') }}" method="GET" class="month-filter">
-                    <label for="month">Select Month:</label>
-                    <input type="month" id="month" name="month" value="{{ $selectedMonth }}" required>
-                    <button type="submit" class="button">Filter</button>
-                    <a href="{{ route('work-records.index', ['month' => now()->format('Y-m')]) }}" class="button">
-                        Current Month
+                    <label for="month">{{ __('Select Month:') }}</label>
+
+                    <input type="month" id="month" name="month"
+                        value="{{ $selectedMonth }}" required>
+
+                    <button type="submit" class="button">{{ __('Filter') }}</button>
+
+                    <a href="{{ route('work-records.index', ['month' => now()->format('Y-m')]) }}"
+                        class="button">
+                        {{ __('Current Month') }}
                     </a>
                 </form>
+
                 <p class="muted">
-                    Showing records for {{ \Carbon\Carbon::createFromFormat('Y-m', $selectedMonth)->format('F Y') }}
+                    {{ __('Showing records for') }}
+                    {{ \Carbon\Carbon::createFromFormat('Y-m', $selectedMonth)->format('F Y') }}
                 </p>
 
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
-                                <th>Actions</th>
-                                <th>Date</th>
-                                <th>Start Time</th>
-                                <th>End Time</th>
-                                <th>Working Hours</th>
-                                <th>Salary</th>
+                                <th>{{ __('Actions') }}</th>
+                                <th>{{ __('Date') }}</th>
+                                <th>{{ __('Start Time') }}</th>
+                                <th>{{ __('End Time') }}</th>
+                                <th>{{ __('Working Hours') }}</th>
+                                <th>{{ __('Salary') }}</th>
                             </tr>
                         </thead>
 
@@ -91,16 +110,20 @@
                                 <tr>
                                     <td>
                                         <a href="{{ route('work-records.edit', $record) }}"
-                                            class="action-link edit-button">Edit</a>
+                                            class="action-link edit-button">
+                                            {{ __('Edit') }}
+                                        </a>
 
-                                        <form action="{{ route('work-records.destroy', $record) }}" method="POST"
-                                            onsubmit="return confirm('Are you sure you want to delete this work record?');"
+                                        <form action="{{ route('work-records.destroy', $record) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('{{ __('Are you sure you want to delete this work record?') }}');"
                                             style="display: inline;">
+
                                             @csrf
                                             @method('DELETE')
 
                                             <button type="submit" class="action-link delete-button">
-                                                Delete
+                                                {{ __('Delete') }}
                                             </button>
                                         </form>
                                     </td>
@@ -108,12 +131,12 @@
                                     <td>{{ $record->work_date->format('Y-m-d') }}</td>
                                     <td>{{ $start->format('H:i') }}</td>
                                     <td>{{ $end->format('H:i') }}</td>
-                                    <td>{{ number_format($hours, 1) }} hours</td>
+                                    <td>{{ number_format($hours, 1) }} {{ __('hours') }}</td>
                                     <td>¥{{ number_format($salary) }}</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6">No work records found.</td>
+                                    <td colspan="6">{{ __('No work records found.') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

@@ -49,7 +49,7 @@ class WorkRecordController extends Controller
         WorkRecord::create($validated);
 
         return redirect('/')
-            ->with('success', 'Work record added successfully!');
+            ->with('success', __('Work record added successfully!'));
     }
 
     // Display the edit form
@@ -82,8 +82,8 @@ class WorkRecordController extends Controller
 
         $workRecord->update($validated);
 
-        return redirect('/')
-            ->with('success', 'Work record updated successfully!');
+        return redirect()->route('work-records.index')
+            ->with('success', __('Work record updated successfully!'));
     }
 
     // Delete a work record
@@ -98,6 +98,6 @@ class WorkRecordController extends Controller
         $workRecord->delete();
 
         return redirect('/')
-            ->with('success', 'Work record deleted successfully!');
+            ->with('success', __('Work record deleted successfully!'));
     }
 }

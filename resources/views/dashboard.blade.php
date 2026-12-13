@@ -16,14 +16,14 @@
             <div class="subtitle">Student Part-Time Job<br>Management System</div>
 
             <nav class="nav">
-                <a href="/" class="active">Dashboard</a>
-                <a href="{{ route('work-records.index') }}">Work Records</a>
-                <a href="{{ route('monthly-reports.index')}}">Monthly Reports</a>
-                <a href="{{ route('tasks.index') }}">Task Management</a>
+                <a href="/" class="active">{{ __('Dashboard') }}</a>
+                <a href="{{ route('work-records.index') }}">{{ __('Work Records') }}</a>
+                <a href="{{ route('monthly-reports.index') }}">{{ __('Monthly Reports') }}</a>
+                <a href="{{ route('tasks.index') }}">{{ __('Task Management') }}</a>
 
-                <form action="{{ route('logout')}}" method="POST">
+                <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="logout-btn">Logout</button>
+                    <button type="submit" class="logout-btn">{{ __('Logout') }}</button>
                 </form>
             </nav>
         </aside>
@@ -31,40 +31,63 @@
         <main class="main">
             <header class="topbar">
                 <div>
-                    <h1>Dashboard</h1>
-                    <p class="muted">Manage your work hours and earnings.</p>
+                    <h1>{{ __('Dashboard') }}</h1>
+                    <p class="muted">{{ __('Manage your work hours and earnings.') }}</p>
                 </div>
-                <a href="{{ route('work-records.create') }}" class="button">+ Add Work Record</a>
+
+                <div class="topbar-actions">
+                    <div class="language-switcher">
+                        <a href="{{ route('language.switch', 'ja') }}"
+                            class="{{ app()->getLocale() === 'ja' ? 'active' : '' }}">
+                            日本語
+                        </a>
+
+                        <span>|</span>
+
+                        <a href="{{ route('language.switch', 'en') }}"
+                            class="{{ app()->getLocale() === 'en' ? 'active' : '' }}">
+                            English
+                        </a>
+                    </div>
+
+                    <a href="{{ route('work-records.create') }}" class="button">+ {{ __('Add Work Record') }}</a>
+                </div>
             </header>
+
+            @if (session('success'))
+                <div class="success-message">
+                    {{ session('success') }}
+                </div>
+            @endif
 
             <section class="cards">
                 <div class="card">
-                    <p>Working Hours This Month</p>
-                    <div class="amount">{{ number_format($totalHours, 1) }}hours</div>
+                    <p>{{ __('Working Hours This Month') }}</p>
+                    <div class="amount">{{ number_format($totalHours, 1) }} {{ __('hours') }}</div>
                 </div>
 
                 <div class="card">
-                    <p>Estimated Salary This Month</p>
+                    <p>{{ __('Estimated Salary This Month') }}</p>
                     <div class="amount">¥{{ number_format($totalSalary) }}</div>
                 </div>
 
                 <div class="card">
-                    <p>Work Records This Month</p>
-                    <div class="amount">{{ $totalRecords }} records</div>
+                    <p>{{ __('Work Records This Month') }}</p>
+                    <div class="amount">{{ $totalRecords }} {{ __('records') }}</div>
                 </div>
             </section>
 
             <section class="panel">
-                <h2>Recent Work Records</h2>
+                <h2>{{ __('Recent Work Records') }}</h2>
                 <table>
                     <thead>
                         <tr>
-                            <th>Actions</th>
-                            <th>Date</th>
-                            <th>Start Time</th>
-                            <th>End Time</th>
-                            <th>Working Hours</th>
-                            <th>Salary</th>
+                            <th>{{ __('Actions') }}</th>
+                            <th>{{ __('Date') }}</th>
+                            <th>{{ __('Start Time') }}</th>
+                            <th>{{ __('End Time') }}</th>
+                            <th>{{ __('Working Hours') }}</th>
+                            <th>{{ __('Salary') }}</th>
                         </tr>
                     </thead>
 
@@ -80,7 +103,7 @@
                             <tr>
                                 <td>
                                     <a href="{{ route('work-records.edit', $record) }}"
-                                        class="action-link edit-button">Edit</a>
+                                        class="action-link edit-button">{{ __('Edit') }}</a>
                                 </td>
                                 <td>{{ $record->work_date->format('Y-m-d') }}</td>
                                 <td>{{ $start->format('H:i') }}</td>
@@ -92,7 +115,7 @@
                         @empty
                             <tr>
                                 <td colspan="6" class="empty">
-                                    No work records yet. Add your first work record to get started.
+                                    {{ __('No work records yet. Add your first work record to get started.') }}
                                 </td>
                             </tr>
                         @endforelse

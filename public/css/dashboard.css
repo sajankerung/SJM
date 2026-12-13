@@ -129,7 +129,7 @@ h1 {
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
     margin-bottom: 28px;
 }
@@ -358,3 +358,42 @@ h1 {
 .logout-btn:hover {
     background-color: #dce8ff;
 }
+
+/* Language Switcher */
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.language-switcher a {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.language-switcher a.active {
+    color: #2463c5;
+    font-weight: 700;
+}
+
+.language-switcher a:hover {
+    color: #173b70;
+}
+
+@media (max-width: 768px) {
+    .topbar-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+

@@ -53,7 +53,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'The provided email or password is incorrect.',
+            'email' => __('The provided email or password is incorrect.'),
         ])->onlyInput('email');
     }
 
